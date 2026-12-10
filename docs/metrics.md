@@ -44,3 +44,44 @@ The Rotterdam to Houston and Felixstowe to Shanghai lanes meet the target.
 ## 5. Conclusion
 
 Alpine Outdoor meets its on-time reliability target on two of four shipping lanes. Ningbo to Hamburg and Busan to Long Beach require further investigation and monitoring.
+
+## 6. Session 10 - Verified Reliability Results
+
+Verification date: December 10, 2026.
+Source: BigQuery freight.bookings and freight.schedules.
+Customer: SHP01 - Alpine Outdoor.
+Transport mode: OCEAN.
+
+| Shipping lane | Shipments | On time | Avg delay hours | Reliability | Status |
+|---|---:|---:|---:|---:|---|
+| CNNGB - DEHAM | 43 | 22 | 42.70 | 51.16% | FAIL |
+| KRPUS - USLGB | 36 | 19 | 38.33 | 52.78% | FAIL |
+| NLRTM - USHOU | 41 | 24 | 50.05 | 58.54% | PASS |
+| GBFXT - CNSHA | 36 | 26 | 47.67 | 72.22% | PASS |
+
+Total shipments: 156
+On-time shipments: 91
+Delayed shipments: 65
+Overall reliability: 58.33%
+Lanes meeting target: 2 out of 4
+
+The latest query confirms the earlier Session 3 results.
+The customer reliability requirement is not fully satisfied.
+
+## 7. Production Readiness Assessment
+
+| Requirement | Target | Current result | Status |
+|---|---|---|---|
+| Reliability | 55% on every lane | 2 of 4 lanes pass | FAIL |
+| Freshness | 15 minutes | Ocean freshness not verified | NOT VERIFIED |
+| Monthly budget | USD 20 | USD 348.75 estimated subtotal | OVER BUDGET |
+
+The monitoring dashboard and email alert drill were successfully tested.
+The normal air-event alert threshold is 10 minutes.
+The temporary 3-minute alert triggered successfully and was cleared.
+
+The air-event alert drill does not prove ocean shipment freshness.
+The reliability query excludes shipments without recorded arrival times.
+The production cost estimate excludes additional workload-dependent costs.
+
+Further cost optimization and ocean freshness testing are required.

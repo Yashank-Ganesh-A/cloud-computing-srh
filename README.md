@@ -35,3 +35,116 @@ Sessions run 16:30–19:00 in seminar room 1.4.
 - `project/` — brief, report template, marking criteria
 - `architecture/` — reference architecture
 - `event-generator/` — the shipment event generator used from session 2
+
+---
+
+# Freight Analytics Platform - Individual Project
+
+Student: Yashank Akula
+University: SRH Hamburg
+Launch customer: Alpine Outdoor (SHP01)
+
+## Customer requirements
+
+- Transport mode: Ocean only.
+- Freshness: Within 15 minutes.
+- Reliability: At least 55% on time on every lane.
+- Monthly budget: USD 20.
+
+## Platform architecture
+
+```mermaid
+flowchart TD
+    A[Event Generator] --> B[Kafka on GKE - Ocean]
+    A --> C[Pub/Sub - Air]
+    B --> D[Dataflow]
+    C --> D
+    D --> E[BigQuery]
+    D --> F[Cloud Storage Archive]
+    F --> G[Spark on Dataproc]
+    G --> E
+    F --> H[Databricks Lakehouse]
+    E --> I[Shipment Analytics]
+    J[Cloud Monitoring] --> K[Email Alerts]
+    L[Cloud Billing] --> M[Budget Alerts]
+    N[GitHub Actions] --> O[Terraform and Python Checks]
+```
+
+This diagram represents the workshop architecture,
+not the proposed low-cost production redesign.
+
+## Deployment order
+
+1. Configure Google Cloud project and billing.
+2. Provision Cloud Storage using Session 1.
+3. Create BigQuery datasets and tables using Session 2.
+4. Configure GKE and containers using Session 4.
+5. Configure Kafka using Session 5.
+6. Configure Pub/Sub using Session 6.
+7. Deploy Dataflow using Session 7.
+8. Run Spark batch and replay analysis using Session 8.
+9. Explore Delta Lake and MLflow using Session 9.
+10. Configure CI/CD, monitoring and budget alerts using Session 10.
+
+Follow the corresponding workshop instructions for each stage.
+Do not start compute resources unless required.
+
+## Monitoring and production readiness
+
+- Dashboard: Freight platform.
+- Normal air-event alert threshold: 10 minutes.
+- Temporary alert drill threshold: 3 minutes.
+- Email notification successfully received.
+- Alert incident successfully resolved.
+- Monthly budget alert: 20 billing-currency units.
+- Budget notifications: 50%, 90% and forecast 100%.
+- GitHub Actions: Terraform and Python checks passed.
+- Pull request failure, correction and merge tested successfully.
+
+Budget alerts are notifications, not automatic spending limits.
+Ocean-event freshness has not yet been verified.
+
+## Customer performance
+
+- Total shipments analyzed: 156.
+- On-time shipments: 91.
+- Delayed shipments: 65.
+- Overall reliability: 58.33%.
+- Reliability target achieved on 2 of 4 lanes.
+- Historical expenditure: EUR 10.87.
+- Estimated monthly infrastructure subtotal: USD 348.75.
+- Customer monthly budget: USD 20.
+- Estimated budget excess: USD 328.75.
+
+## Proposed customer architecture
+
+Use Kappa-style processing with managed Pub/Sub,
+Cloud Storage, scheduled serverless processing
+and BigQuery to reduce infrastructure costs.
+
+The proposed architecture requires further testing.
+The 15-minute freshness target and USD 20 budget
+have not yet been demonstrated.
+
+## Project documentation
+
+- [Reliability metrics](docs/metrics.md)
+- [Cost estimate](docs/cost-estimate.md)
+- [ADR 001 - Processing architecture](docs/adr/001-processing-pattern.md)
+- [ADR 002 - Messaging service](docs/adr/002-messaging-service.md)
+- [ADR 003 - Analytics platform](docs/adr/003-analytics-platform.md)
+- [Lambda vs Kappa analysis](docs/lambda-vs-kappa.md)
+- [Databricks notebook](docs/freight-lakehouse.ipynb)
+- [Week 3 report](docs/week-3.md)
+
+## Teardown and cost control
+
+- Stop active Dataflow jobs when processing is finished.
+- Delete temporary Dataproc clusters.
+- Scale GKE worker nodes to zero when not required.
+- Check for unused Compute Engine instances.
+- Retain required BigQuery tables and Cloud Storage archives.
+- Retain monitoring policies, dashboard and budget alerts.
+- Review billing regularly for remaining charges.
+
+Do not delete project data required for assessment.
