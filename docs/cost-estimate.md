@@ -67,3 +67,77 @@ The tradeoff is reduced real-time processing capability and potentially higher p
 The redesigned platform must be tested against the 15-minute freshness target and the 55% on-time reliability target for every assigned lane.
 
 Meeting the USD 20 budget has not yet been demonstrated.
+
+## Workshop 11 - Redesigned platform cost estimate
+
+Launch customer: SHP01 - Alpine Outdoor.
+
+Updated requirements:
+- 25 shippers.
+- Four times the current event volume.
+- USD 15 average monthly budget per shipper.
+- USD 375 total monthly budget.
+- Alpine freshness target: 60 minutes.
+
+### Storage baseline
+
+Current BigQuery storage: approximately 0.0357 GiB.
+Projected workshop storage at four times volume:
+approximately 0.1428 GiB.
+
+Raw archive measurement was attempted but did not
+complete. Production monthly storage and traffic
+remain unknown.
+
+### Preliminary monthly cost allocations
+
+| Part | Shared or per shipper | Per month, all 25 (USD) | Per shipper (USD) |
+|---|---|---:|---:|
+| Pub/Sub | Variable | 10 | 0.40 |
+| Cloud Run processing | Variable | 40 | 1.60 |
+| BigQuery | Variable | 50 | 2.00 |
+| Cloud Storage | Variable | 25 | 1.00 |
+| Disaster recovery | Variable | 35 | 1.40 |
+| Monitoring and logging | Shared | 15 | 0.60 |
+| SFTP ingestion | Shared | 20 | 0.80 |
+| API and dashboard | Variable | 25 | 1.00 |
+| Development and CI/CD | Shared | 20 | 0.80 |
+| Benchmark processing | Shared | 10 | 0.40 |
+| Contingency | Shared | 25 | 1.00 |
+| Total | | 275 | 11.00 |
+
+### Budget comparison
+
+- Total monthly budget: USD 375.
+- Preliminary monthly allocation: USD 275.
+- Average allocation per shipper: USD 11.
+- Remaining monthly budget: USD 100.
+
+### Cost of the 26th shipper
+
+Shared monthly allocation: USD 90.
+Variable monthly allocation: USD 185.
+
+Assuming equal tenant usage and sufficient shared
+capacity, the marginal cost of the 26th shipper
+is USD 185 / 25 = USD 7.40 per month.
+
+Projected total for 26 shippers: USD 282.40.
+Projected average: USD 10.86 per shipper.
+
+### Assumptions and limitations
+
+- Replace continuously running GKE and Dataflow
+  with shared serverless processing.
+- Schedule processing every 30 minutes.
+- Include cross-region recovery and weekly rail CSVs.
+- Include future API and benchmark functionality.
+- Assume equal average usage for marginal costing.
+- These figures are planning allocations, not
+  verified Google Cloud Pricing Calculator results.
+- Validate monthly traffic, storage retention,
+  query volumes, compute usage and replication costs.
+- Budget compliance has not yet been demonstrated.
+
+Pricing validation:
+https://cloud.google.com/products/calculator
