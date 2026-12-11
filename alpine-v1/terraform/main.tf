@@ -43,11 +43,17 @@ resource "google_storage_bucket" "archive" {
   depends_on                  = [google_project_service.apis]
 
   lifecycle_rule {
-    condition { age = 30, matches_prefix = ["raw/"] }
+    condition {
+      age = 30
+      matches_prefix = ["raw/"]
+    }
     action { type = "Delete" }
   }
   lifecycle_rule {
-    condition { age = 2, matches_prefix = ["staging/"] }
+    condition {
+      age = 2
+      matches_prefix = ["staging/"]
+    }
     action { type = "Delete" }
   }
 }
