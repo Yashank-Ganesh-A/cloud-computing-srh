@@ -1,0 +1,4 @@
+project_id          = "YOUR_GCP_PROJECT_ID"
+region              = "europe-west3"
+archive_bucket_name = "YOUR_GLOBALLY_UNIQUE_ALPINE_ARCHIVE_BUCKET"
+worker_image        = "europe-west3-docker.pkg.dev/YOUR_GCP_PROJECT_ID/alpine-v1/worker@sha256:REPLACE_WITH_64_HEX_DIGEST"
