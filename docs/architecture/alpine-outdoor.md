@@ -45,7 +45,7 @@ flowchart TD
 
 - **Current V1 (SHP01 only):** USD 40/month, 15-minute freshness, 55% on-time arrivals on every assigned ocean lane.
 - **Shared V2 (25 shippers):** USD 15 per shipper on average, USD 375/month across the platform, and one-hour freshness for Alpine Outdoor.
-- The existing single-customer serverless candidate is detailed in [alpine-v1/README.md](../../alpine-v1/README.md). Its USD 16.30 monthly allocation is a *planning envelope*, not a verified bill.
+- The existing single-customer serverless candidate is detailed in [alpine-v1/README.md](../../alpine-v1/README.md). Its USD 24.00 monthly planning allocation is a *planning envelope*, not a verified bill. Cloud Run jobs have a 60-second minimum billable execution time.
 
 ## Design Notes
 
