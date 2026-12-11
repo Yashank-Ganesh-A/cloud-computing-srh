@@ -5,7 +5,7 @@
 **Shipper ID:** SHP01  
 **Freshness target:** 15 minutes  
 **Reliability target:** 55% on each lane  
-**Monthly cloud budget:** $20
+**Monthly cloud budget (revised):** $40 (previously $20)
 
 ## Architecture Diagram
 
@@ -39,7 +39,13 @@ flowchart TD
 - Monitor all four Alpine Outdoor ocean shipping lanes.
 - Prioritize Ningbo to Hamburg (51.2%) and Busan to Long Beach (52.8%).
 - Use lightweight processing and scheduled reporting to control costs.
-- Aim to keep total monthly cloud spending within $20.
+- Aim to keep total monthly cloud spending within the revised $40 limit; the original goal was $20.
+
+## Revised budget context
+
+- **Current V1 (SHP01 only):** USD 40/month, 15-minute freshness, 55% on-time arrivals on every assigned ocean lane.
+- **Shared V2 (25 shippers):** USD 15 per shipper on average, USD 375/month across the platform, and one-hour freshness for Alpine Outdoor.
+- The existing single-customer serverless candidate is detailed in [alpine-v1/README.md](../../alpine-v1/README.md). Its USD 16.30 monthly allocation is a *planning envelope*, not a verified bill.
 
 ## Design Notes
 
