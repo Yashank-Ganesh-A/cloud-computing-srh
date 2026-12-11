@@ -4,7 +4,7 @@
 
 ## Context
 
-Alpine Outdoor requires updates within 15 minutes, at least 55% on-time arrivals within the agreed 24-hour grace period on *each* of four lanes and under USD 20 monthly cloud spend. Legacy GKE/Kafka + continuously running Dataflow cost subtotal is USD 348.75 monthly (other costs excluded). Historical lane KPI: 2 of 4 pass, 2 fail. These failures are carrier outcomes that architecture alone cannot repair.
+Alpine Outdoor requires updates within 15 minutes, at least 55% on-time arrivals within the agreed 24-hour grace period on *each* of four lanes and under **USD 40 monthly cloud spend** (revised 11 December 2026; formerly USD 20). Legacy GKE/Kafka + continuously running Dataflow cost subtotal is USD 348.75 monthly (other costs excluded). Historical lane KPI: 2 of 4 pass, 2 fail. These failures are carrier outcomes that architecture alone cannot repair.
 
 ## Decision
 
