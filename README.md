@@ -46,10 +46,13 @@ Launch customer: Alpine Outdoor (SHP01)
 
 ## Customer requirements
 
+**Latest professor update (11 December 2026):** The current single-customer budget is USD 40/month; for the 25-customer evolution redesign, the Alpine allocation remains USD 15 per shipper/month and the overall shared-platform cap is USD 375/month. The original USD 20 was the *previous* V1 limit, not the current one. The 15-minute V1 freshness and one-hour V2 freshness are separate targets.
+
+
 - Transport mode: Ocean only.
 - Freshness: Within 15 minutes.
 - Reliability: At least 55% on time on every lane.
-- Monthly budget: USD 20.
+- Current-platform monthly budget (revised 11 December 2026): USD 40; the historical target was USD 20.
 
 ## Platform architecture
 
@@ -96,7 +99,7 @@ Do not start compute resources unless required.
 - Temporary alert drill threshold: 3 minutes.
 - Email notification successfully received.
 - Alert incident successfully resolved.
-- Monthly budget alert: 20 billing-currency units.
+- Historical monthly budget alert: 20 billing-currency units (configuration must be reviewed and updated for the revised USD 40 cap; it is not automatically changed by this Git commit).
 - Budget notifications: 50%, 90% and forecast 100%.
 - GitHub Actions: Terraform and Python checks passed.
 - Pull request failure, correction and merge tested successfully.
@@ -113,8 +116,8 @@ Ocean-event freshness has not yet been verified.
 - Reliability target achieved on 2 of 4 lanes.
 - Historical expenditure: EUR 10.87.
 - Estimated monthly infrastructure subtotal: USD 348.75.
-- Customer monthly budget: USD 20.
-- Estimated budget excess: USD 328.75.
+- Revised current-platform monthly budget: USD 40 (previously USD 20).
+- Estimated budget excess against revised current-platform limit: USD 308.75 (subtotal excludes other charges).
 
 ## Proposed customer architecture
 
@@ -123,7 +126,7 @@ Cloud Storage, scheduled serverless processing
 and BigQuery to reduce infrastructure costs.
 
 The proposed architecture requires further testing.
-The 15-minute freshness target and USD 20 budget
+The 15-minute freshness target and revised USD 40 budget
 have not yet been demonstrated.
 
 ## Project documentation
@@ -149,10 +152,10 @@ have not yet been demonstrated.
 
 Do not delete project data required for assessment.
 
-## Alpine Outdoor V1 cost-constrained production candidate (separate branch)
+## Alpine Outdoor V1 cost-constrained production candidate (merged source)
 
 - [Low-cost Alpine V1 architecture, Terraform and deployment guide](alpine-v1/README.md)
 - [Alpine V1 planning cost model and assumptions](alpine-v1/cost-model.md)
 - [Alpine V1 event processing and tests](alpine-v1/worker/)
 
-This is a **proposed and unvalidated** serverless implementation on a review branch, not an already deployed replacement. The 15-minute freshness and USD 20 monthly budget still require measurement. Keep the 25-shipper V2 redesign separate.
+This is a **proposed and unvalidated** serverless implementation on a review branch, not an already deployed replacement. The 15-minute freshness and revised USD 40 monthly budget still require measurement. Keep the 25-shipper V2 redesign separate.

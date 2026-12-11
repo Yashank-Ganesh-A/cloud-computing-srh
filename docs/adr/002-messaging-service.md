@@ -11,7 +11,7 @@ Launch customer: Alpine Outdoor (SHP01).
 - Transport mode: Ocean only.
 - Freshness target: 15 minutes.
 - Reliability target: 55% on every lane.
-- Monthly budget: USD 20.
+- Revised V1 monthly budget: USD 40 (previously USD 20).
 
 Both Kafka and Pub/Sub were explored during the workshops.
 The estimated monthly cost of Kubernetes infrastructure

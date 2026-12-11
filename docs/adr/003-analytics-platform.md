@@ -11,7 +11,7 @@ Launch customer: Alpine Outdoor (SHP01).
 
 - Freshness target: 15 minutes.
 - Reliability target: 55% on every lane.
-- Monthly budget: USD 20.
+- Revised current-platform monthly budget: USD 40 (previously USD 20).
 
 BigQuery successfully analyzed 156 customer shipments.
 Overall reliability was 58.33%, but two lanes failed

@@ -9,7 +9,7 @@
 
 - Freshness target: 15 minutes
 - Reliability target: 55% on-time shipments on every lane
-- Monthly cloud budget: $20
+- Monthly cloud budget (revised 11 December 2026): $40 (original Session 3 limit: $20)
 
 A shipment is on time if it arrives no more than 24 hours after its planned arrival.
 
@@ -39,7 +39,7 @@ The Rotterdam to Houston and Felixstowe to Shanghai lanes meet the target.
 - Investigate which carriers serve these lanes and their delay performance.
 - Keep operational shipment information within the 15-minute freshness target.
 - Use scheduled analysis for historical reliability reports.
-- Design cloud resources to stay within the $20 monthly budget.
+- Design cloud resources to stay within the revised $40 monthly budget.
 
 ## 5. Conclusion
 
@@ -70,11 +70,14 @@ The customer reliability requirement is not fully satisfied.
 
 ## 7. Production Readiness Assessment
 
+The historical expenditure was EUR 10.87 and does not represent a full production month. The old estimated USD 348.75 subtotal exceeds the **new** USD 40 cap by USD 308.75 before omitted service costs. The 25-shipper V2 redesign is separate (USD 15 average per shipper, USD 375 total); existing reliability results remain unchanged.
+
+
 | Requirement | Target | Current result | Status |
 |---|---|---|---|
 | Reliability | 55% on every lane | 2 of 4 lanes pass | FAIL |
 | Freshness | 15 minutes | Ocean freshness not verified | NOT VERIFIED |
-| Monthly budget | USD 20 | USD 348.75 estimated subtotal | OVER BUDGET |
+| Monthly budget (revised) | USD 40 | USD 348.75 legacy infrastructure subtotal | OVER BUDGET |
 
 The monitoring dashboard and email alert drill were successfully tested.
 The normal air-event alert threshold is 10 minutes.

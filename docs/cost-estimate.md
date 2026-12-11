@@ -1,7 +1,7 @@
 # Cost estimate
 
 Launch customer: SHP01 - Alpine Outdoor
-Monthly budget: USD 20
+Current single-shipper budget (revised): USD 40/month (original limit: USD 20)
 Freshness target: 15 minutes
 Reliability target: 55% on time on every lane
 
@@ -50,10 +50,10 @@ Assumptions and limitations:
 
 ## Against the budget
 
-- Customer budget: USD 20 per month.
-- Estimated infrastructure subtotal: USD 348.75 per month.
-- Estimated budget excess: USD 328.75.
-- The estimated subtotal is 17.44 times the customer budget.
+- Revised current-platform budget: USD 40 per month (previously USD 20).
+- Estimated legacy infrastructure subtotal: USD 348.75 per month (other variable costs excluded).
+- Estimated legacy budget excess against the revised USD 40 cap: USD 308.75.
+- This legacy subtotal is 8.72 times the revised customer budget.
 - Kubernetes is the most expensive estimated component because Kafka requires continuously available infrastructure.
 
 ## Proposed cost optimization
@@ -66,9 +66,12 @@ The tradeoff is reduced real-time processing capability and potentially higher p
 
 The redesigned platform must be tested against the 15-minute freshness target and the 55% on-time reliability target for every assigned lane.
 
-Meeting the USD 20 budget has not yet been demonstrated.
+Meeting the revised USD 40 current-platform budget has not yet been demonstrated with measured workloads.
 
 ## Workshop 11 - Redesigned platform cost estimate
+
+**Professor's latest clarification (11 December 2026):** Alpine Outdoor's current V1 budget is now USD 40/month. The **shared-platform redesign** is *not* USD 40 per Alpine shipper: it is USD 15 per shipper/month on average for 25 shippers (USD 375/month total). Alpine's freshness requirement for that redesign is relaxed to one hour. V1 retains its 15-minute target.
+
 
 Launch customer: SHP01 - Alpine Outdoor.
 
@@ -144,4 +147,4 @@ https://cloud.google.com/products/calculator
 
 ## Alpine SHP01 original V1 budget-optimized candidate (December 11, 2026)
 
-A separate five-minute Pub/Sub / Cloud Run Job / Cloud Storage / BigQuery design is prepared in [alpine-v1/README.md](../alpine-v1/README.md) with its [planning cost model](../alpine-v1/cost-model.md). Proposed **USD 16.30** is a **category spending envelope, not a measured price estimate or proof of budget compliance**. This does not replace the 25-shipper V2 USD 375 estimate above. Deployment, 15-minute freshness tests and billing validation are outstanding.
+A separate five-minute Pub/Sub / Cloud Run Job / Cloud Storage / BigQuery design is prepared in [alpine-v1/README.md](../alpine-v1/README.md) with its [planning cost model](../alpine-v1/cost-model.md). Proposed **USD 16.30** is a **category spending envelope, not a measured price estimate or proof of budget compliance**. Compared with the revised USD 40 single-shipper V1 cap, the unvalidated USD 16.30 spending envelope leaves USD 23.70 of *planned* headroom. It is not demonstrated cost compliance. This does not replace the 25-shipper V2 USD 375 estimate above. Deployment, 15-minute freshness tests and billing validation are outstanding.

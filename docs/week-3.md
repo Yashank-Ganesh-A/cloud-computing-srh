@@ -70,7 +70,7 @@ complement BigQuery through historical analysis,
 data quality management, time travel and machine learning.
 
 For the customer's 15-minute freshness requirement
-and $20 budget, production costs and processing
+and revised $40 current-platform budget (originally $20), production costs and processing
 latency must be validated before deployment.
 
 ## 6. Conclusion
