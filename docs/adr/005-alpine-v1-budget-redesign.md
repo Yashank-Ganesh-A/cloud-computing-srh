@@ -14,7 +14,7 @@ Use Pub/Sub plus a 5-minute scheduled Cloud Run Job to archive JSONL into Cloud 
 
 - Lower fixed infrastructure overhead, but BigQuery load latency plus at-least-once message processing requires instrumentation.
 - Scheduled batches can breach the 15-minute freshness objective under load or failure. Current 1,000 messages/5-minute cap is a bottleneck above ~200 messages/minute.
-- The $16.30 envelope is a **hypothesis**, not verified actual cost or current SKU quote; historical baseline is an incomplete subtotal.
+- The revised USD 24.00 planning allocation (updated to account for Cloud Run Jobs' 60-second minimum billable execution) is a **hypothesis**, not verified actual cost or current SKU quote; historical baseline is an incomplete subtotal.
 - Store raw data for 30 days, staging for 2 days; lifecycle and retention must meet legal/operational requirements.
 - The event pipeline displays real-time milestones; historical on-time arrival is measured against bookings and schedules, not a DELAYED flag.
 - Avoid GKE/Kafka/Dataflow *only after* safe migration and teardown of old billable resources. The GitHub PR itself changes no cloud resources.

@@ -112,7 +112,12 @@ Estimated Dataflow cost: USD 146.10 per month.
 Estimated subtotal: USD 348.75 per month.
 Estimated legacy infrastructure budget excess against USD 40: USD 308.75.
 
-The current estimated architecture exceeds the budget.
+The legacy estimated architecture exceeds the budget.
+
+A separate serverless candidate has a revised USD 24.00/month
+cost allocation, including one-minute minimum Cloud Run Job
+billing, leaving a hypothetical USD 16.00 under the new USD 40
+cap. This estimate is not confirmed through deployment or billing.
 Other workload-dependent costs are not included.
 
 A lower-cost serverless architecture is proposed,
