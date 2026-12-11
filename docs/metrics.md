@@ -70,7 +70,7 @@ The customer reliability requirement is not fully satisfied.
 
 ## 7. Production Readiness Assessment
 
-The historical expenditure was EUR 10.87 and does not represent a full production month. The old estimated USD 348.75 subtotal exceeds the **new** USD 40 cap by USD 308.75 before omitted service costs. The 25-shipper V2 redesign is separate (USD 15 average per shipper, USD 375 total); existing reliability results remain unchanged.
+The low-cost V1 proposal has a revised USD 24.00/month planning allocation, with USD 16.00 provisional headroom against the USD 40 cap; it is not proven. The historical expenditure was EUR 10.87 and does not represent a full production month. The old estimated USD 348.75 subtotal exceeds the **new** USD 40 cap by USD 308.75 before omitted service costs. The 25-shipper V2 redesign is separate (USD 15 average per shipper, USD 375 total); existing reliability results remain unchanged.
 
 
 | Requirement | Target | Current result | Status |
