@@ -44,14 +44,14 @@ resource "google_storage_bucket" "archive" {
 
   lifecycle_rule {
     condition {
-      age = 30
+      age            = 30
       matches_prefix = ["raw/"]
     }
     action { type = "Delete" }
   }
   lifecycle_rule {
     condition {
-      age = 2
+      age            = 2
       matches_prefix = ["staging/"]
     }
     action { type = "Delete" }
@@ -145,7 +145,7 @@ resource "google_bigquery_table" "deduplicated" {
   dataset_id = google_bigquery_dataset.alpine.dataset_id
   table_id   = "events_deduplicated"
   view {
-    query = <<-SQL
+    query          = <<-SQL
       SELECT * EXCEPT(row_num)
       FROM (
         SELECT *, ROW_NUMBER() OVER (PARTITION BY event_id ORDER BY ingested_at DESC) row_num
@@ -237,7 +237,7 @@ resource "google_cloud_scheduler_job" "microbatch" {
   schedule    = "*/5 * * * *"
   time_zone   = "Etc/UTC"
   description = "Alpine Outdoor ocean batch; verify freshness and backlog alerts before go-live."
-  paused      = true  # Avoid incurring charges on terraform apply; unpause only after validation.
+  paused      = true # Avoid incurring charges on terraform apply; unpause only after validation.
   http_target {
     http_method = "POST"
     uri         = "https://run.googleapis.com/v2/projects/${var.project_id}/locations/${var.region}/jobs/${google_cloud_run_v2_job.worker.name}:run"
