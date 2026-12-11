@@ -195,12 +195,30 @@ resource "google_cloud_run_v2_job" "worker" {
             memory = "512Mi"
           }
         }
-        env { name = "PROJECT_ID", value = var.project_id }
-        env { name = "SUBSCRIPTION_ID", value = google_pubsub_subscription.ocean.name }
-        env { name = "RAW_BUCKET", value = google_storage_bucket.archive.name }
-        env { name = "BIGQUERY_TABLE", value = "${var.project_id}.${google_bigquery_dataset.alpine.dataset_id}.${google_bigquery_table.events.table_id}" }
-        env { name = "BIGQUERY_LOCATION", value = var.region }
-        env { name = "MAX_MESSAGES", value = "1000" }
+        env {
+          name  = "PROJECT_ID"
+          value = var.project_id
+        }
+        env {
+          name  = "SUBSCRIPTION_ID"
+          value = google_pubsub_subscription.ocean.name
+        }
+        env {
+          name  = "RAW_BUCKET"
+          value = google_storage_bucket.archive.name
+        }
+        env {
+          name  = "BIGQUERY_TABLE"
+          value = "${var.project_id}.${google_bigquery_dataset.alpine.dataset_id}.${google_bigquery_table.events.table_id}"
+        }
+        env {
+          name  = "BIGQUERY_LOCATION"
+          value = var.region
+        }
+        env {
+          name  = "MAX_MESSAGES"
+          value = "1000"
+        }
       }
     }
   }
