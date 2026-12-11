@@ -54,6 +54,10 @@ including positive and negative access tests.
 - Rail CSV processing within one hour of receipt.
 - Monthly average cost within USD 15 per shipper.
 
+## Budget clarification (professor update, 11 December 2026)
+
+Alpine's current standalone platform cap increased from USD 20 to USD 40/month, but the **25-shipper redesign** remains capped at USD 375/month (USD 15 per shipper on average). The redesigned platform allocation in this migration plan remains the preliminary USD 275/month. Monthly budget compliance and migration overlap costs are not yet verified by GCP billing.
+
 ## Cost while you migrate
 
 Proposed parallel operation period: seven days.
