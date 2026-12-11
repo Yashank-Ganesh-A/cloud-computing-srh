@@ -2,6 +2,10 @@
 
 This is a **separate, not-yet-deployed** customer-specific implementation. Workshop deployments in `sessions/` and the multi-shipper V2 redesign in `docs/architecture/v2.md` are unchanged.
 
+## Budget update (11 December 2026)
+
+The professor increased the current SHP01 budget from USD 20 to **USD 40/month**. This implementation remains intentionally cost-focused: retaining the earlier USD 16.30 *planning envelope* provides more contingency, but this envelope has not been validated against GCP pricing or a running workload. The separate 25-shipper V2 budget is USD 15 per shipper on average, USD 375 total, with a one-hour freshness requirement. Do **not** substitute the USD 40 current-platform cap for the shared V2 cap.
+
 ## Customer acceptance gates
 
 | Requirement | Acceptance |
@@ -9,7 +13,7 @@ This is a **separate, not-yet-deployed** customer-specific implementation. Works
 | Ocean-only | Ignore other shippers and AIR events; only SHP01's four assigned ocean routes |
 | Freshness | Event published to query-visible BigQuery record in under 15 minutes (p95; observe worst case) |
 | Reliability | Report on-time within planned arrival +24 h on **every** lane; target at least 55% |
-| Monthly spend | Total cloud bill attributable to this deployment under USD 20, without relying on credits |
+| Monthly spend | Total cloud bill attributable to this deployment under revised USD 40 (original limit USD 20), without relying on credits |
 
 **Reliability is a carrier service outcome, not a feature the pipeline can guarantee.** Existing verified results are 2/4 lanes passing: CNNGB–DEHAM 51.16%, KRPUS–USLGB 52.78%, NLRTM–USHOU 58.54%, GBFXT–CNSHA 72.22%. Those must be reported honestly rather than marked as passing.
 
