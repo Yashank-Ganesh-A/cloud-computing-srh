@@ -148,3 +148,11 @@ have not yet been demonstrated.
 - Review billing regularly for remaining charges.
 
 Do not delete project data required for assessment.
+
+## Alpine Outdoor V1 cost-constrained production candidate (separate branch)
+
+- [Low-cost Alpine V1 architecture, Terraform and deployment guide](alpine-v1/README.md)
+- [Alpine V1 planning cost model and assumptions](alpine-v1/cost-model.md)
+- [Alpine V1 event processing and tests](alpine-v1/worker/)
+
+This is a **proposed and unvalidated** serverless implementation on a review branch, not an already deployed replacement. The 15-minute freshness and USD 20 monthly budget still require measurement. Keep the 25-shipper V2 redesign separate.
