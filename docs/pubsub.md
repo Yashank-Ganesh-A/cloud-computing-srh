@@ -67,4 +67,8 @@ and supports replay through message retention.
 
 Usage-based pricing may be suitable for low-volume
 air traffic, although actual costs must be measured
-against the customer's monthly budget of 20 EUR.
+against the customer's revised current V1 budget of USD 40/month
+(previously USD 20/month). The professor's budget is denominated
+in USD; Google Cloud's billing currency may differ. The existing
+Session 06 AIR-only webhook is workshop history, not Alpine's
+proposed OCEAN-only Pub/Sub production pipeline.
