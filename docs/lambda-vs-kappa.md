@@ -81,10 +81,14 @@ and joins. A broadcast hash join was also present.
 
 I recommend Kappa architecture for the launch customer
 because it requires ocean shipment monitoring with a
-15-minute freshness target and a 20 USD monthly budget.
+15-minute freshness target and a revised USD 40 monthly budget (previously USD 20).
 
-Reusing one streaming pipeline reduces maintenance
-complexity and allows historical Kafka events to be replayed.
+In the historical workshop, reusing one streaming pipeline reduced
+maintenance and enabled replay from Kafka. The proposed low-cost
+production alternative instead uses Pub/Sub, Cloud Run Jobs,
+Cloud Storage and BigQuery; no dedicated Kafka/GKE or continuous
+Dataflow billing is required once legacy resources are decommissioned.
+The current USD 24.00/month allocation is preliminary, not a paid bill.
 
 However, schema compatibility must be improved, and actual
 cloud costs must be measured before confirming that the
