@@ -4,7 +4,7 @@ This is a **separate, not-yet-deployed** customer-specific implementation. Works
 
 ## Budget update (11 December 2026)
 
-The professor increased the current SHP01 budget from USD 20 to **USD 40/month**. This implementation remains intentionally cost-focused: retaining the earlier USD 16.30 *planning envelope* provides more contingency, but this envelope has not been validated against GCP pricing or a running workload. The separate 25-shipper V2 budget is USD 15 per shipper on average, USD 375 total, with a one-hour freshness requirement. Do **not** substitute the USD 40 current-platform cap for the shared V2 cap.
+The professor increased the current SHP01 budget from USD 20 to **USD 40/month**. This implementation remains intentionally cost-focused: retaining the revised USD 24.00 *planning allocation* includes the one-minute minimum billing of Cloud Run Jobs and leaves USD 16.00 provisional headroom, but this allocation has not been validated against GCP pricing or a running workload. The separate 25-shipper V2 budget is USD 15 per shipper on average, USD 375 total, with a one-hour freshness requirement. Do **not** substitute the USD 40 current-platform cap for the shared V2 cap.
 
 ## Customer acceptance gates
 
