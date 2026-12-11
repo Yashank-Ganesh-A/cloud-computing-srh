@@ -18,7 +18,7 @@ Databricks was explored for lakehouse analytics and ML.
 
 Alpine Outdoor requires ocean shipment monitoring,
 15-minute freshness, 55% reliability on every lane,
-and a monthly budget of USD 20.
+and a revised monthly budget of USD 40 (original USD 20).
 
 A Kappa-style architecture is preferred to reduce
 processing complexity and duplicated infrastructure.
@@ -105,12 +105,12 @@ Only two of the four lanes meet the customer target.
 
 ### Budget
 
-Monthly customer budget: USD 20.
+Revised single-customer monthly budget: USD 40 (original USD 20).
 Historical expenditure: EUR 10.87.
 Estimated Kubernetes cost: USD 202.65 per month.
 Estimated Dataflow cost: USD 146.10 per month.
 Estimated subtotal: USD 348.75 per month.
-Estimated budget excess: USD 328.75.
+Estimated legacy infrastructure budget excess against USD 40: USD 308.75.
 
 The current estimated architecture exceeds the budget.
 Other workload-dependent costs are not included.
@@ -120,4 +120,10 @@ but its production cost and freshness require validation.
 
 ## 5. The redesign
 
-To be completed during the upcoming redesign workshop.
+The professor's 11 December 2026 update distinguishes two budgets:
+
+- **Current Alpine Outdoor platform:** USD 40/month, ocean only, freshness within 15 minutes, at least 55% on-time arrivals on every assigned lane.
+- **Shared redesign for 25 shippers:** USD 375/month total = USD 15 per shipper on average, Alpine freshness relaxed to one hour, four times the original traffic, and additional tenancy/recovery/rail requirements.
+
+The proposed multi-tenant V2 architecture is documented in [architecture/v2.md](architecture/v2.md), [redesign/impact.md](redesign/impact.md), and [redesign/migration-plan.md](redesign/migration-plan.md). The preliminary V2 cost envelope is USD 275/month (USD 11 per shipper, USD 100 planned headroom). These values are allocations, not a measured cost estimate. V2 has not been deployed or validated.
+
