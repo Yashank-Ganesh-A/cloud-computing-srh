@@ -141,3 +141,7 @@ Projected average: USD 10.86 per shipper.
 
 Pricing validation:
 https://cloud.google.com/products/calculator
+
+## Alpine SHP01 original V1 budget-optimized candidate (December 11, 2026)
+
+A separate five-minute Pub/Sub / Cloud Run Job / Cloud Storage / BigQuery design is prepared in [alpine-v1/README.md](../alpine-v1/README.md) with its [planning cost model](../alpine-v1/cost-model.md). Proposed **USD 16.30** is a **category spending envelope, not a measured price estimate or proof of budget compliance**. This does not replace the 25-shipper V2 USD 375 estimate above. Deployment, 15-minute freshness tests and billing validation are outstanding.
