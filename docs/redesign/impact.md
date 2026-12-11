@@ -2,6 +2,10 @@
 
 Launch customer: SHP01 - Alpine Outdoor
 
+## Updated customer budget context (11 December 2026)
+
+The professor raised Alpine's **single-customer current-platform** budget from USD 20 to USD 40/month. This does not increase the redesign cap: 25 shippers must share a USD 375/month platform (USD 15 per shipper average), with Alpine freshness relaxed from 15 to 60 minutes. Existing redesign choices and the preliminary USD 275 total allocation therefore remain unchanged pending cost and load testing.
+
 ## Requirement by requirement
 
 | Requirement | What it touches in today's platform | Keep, change, add or remove | Priority |
