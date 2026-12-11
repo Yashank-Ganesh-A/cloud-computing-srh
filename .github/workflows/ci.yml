@@ -55,3 +55,6 @@ jobs:
       - name: Pipeline tests (session 7)
         working-directory: sessions/07-dataflow/starter/pipeline
         run: python -m pytest tests -q
+
+      - name: Alpine Outdoor V1 normalization tests
+        run: python -m unittest discover -s alpine-v1/tests -v
