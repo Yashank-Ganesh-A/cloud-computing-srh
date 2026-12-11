@@ -173,7 +173,8 @@ resource "google_billing_budget" "platform" {
 
   amount {
     specified_amount {
-      units = tostring(var.monthly_budget)
+      units = tostring(floor(var.monthly_budget))
+      nanos = floor((var.monthly_budget - floor(var.monthly_budget)) * 1000000000 + 0.5)
     }
   }
 
