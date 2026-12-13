@@ -22,8 +22,8 @@ Sessions run 16:30–19:00 in seminar room 1.4.
 | 07 | 2026-12-02 | [Dataflow](sessions/07-dataflow) |
 | 08 | 2026-12-03 | [Spark on Dataproc](sessions/08-spark-on-dataproc) |
 | 09 | 2026-12-04 | [Databricks](sessions/09-databricks) |
-| 10 | 2026-12-07 | [Production readiness and CI/CD](sessions/10-production-readiness-and-ci-cd) |
-| 11 | 2026-12-09 | [Project lab](sessions/11-project-lab) |
+| 10 | 2026-12-09 | [Production readiness and project lab](sessions/10-production-readiness-and-project-lab) |
+| 11 | 2026-12-10 | [Evolution brief](sessions/11-evolution-brief) |
 | 12 | 2026-12-11 | [Evolution brief](sessions/12-evolution-brief) |
 | 13 | 2026-12-14 | [Redesign lab](sessions/13-redesign-lab) |
 | 14 | 2026-12-16 | [Architecture board: shippers 1-4](sessions/14-architecture-board-shippers-1-4) |
@@ -99,7 +99,7 @@ Do not start compute resources unless required.
 - Temporary alert drill threshold: 3 minutes.
 - Email notification successfully received.
 - Alert incident successfully resolved.
-- Historical monthly budget alert: 20 billing-currency units (configuration must be reviewed and updated for the revised USD 40 cap; it is not automatically changed by this Git commit).
+- Current monthly budget alert: EUR 40, updated on 13 December 2026. Local Terraform configuration also uses 40.00. The previous alert was EUR 20.
 - Budget notifications: 50%, 90% and forecast 100%.
 - GitHub Actions: Terraform and Python checks passed.
 - Pull request failure, correction and merge tested successfully.
