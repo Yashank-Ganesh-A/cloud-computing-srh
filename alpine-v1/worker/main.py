@@ -43,7 +43,7 @@ def process():
             try:
                 payload = received.message.data.decode("utf-8")
                 event = json.loads(payload)
-                pub_time = received.message.publish_time.ToDatetime(timezone.utc).isoformat()
+                pub_time = received.message.publish_time.astimezone(timezone.utc).isoformat()
                 row = normalize_event(event, pub_time, now)
             except (UnicodeDecodeError, json.JSONDecodeError, ValueError, TypeError) as exc:
                 # Leave malformed messages unacknowledged for Pub/Sub dead lettering.

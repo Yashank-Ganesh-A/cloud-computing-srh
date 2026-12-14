@@ -179,6 +179,7 @@ resource "google_cloud_run_v2_job" "worker" {
     google_bigquery_dataset_iam_member.worker_writer,
     google_project_iam_member.worker_job_user,
     google_storage_bucket_iam_member.worker_archive,
+    google_storage_bucket_iam_member.worker_archive_reader,
     google_pubsub_subscription_iam_member.worker_subscriber,
     google_pubsub_topic_iam_member.dead_letter_publisher,
   ]
@@ -247,4 +248,20 @@ resource "google_cloud_scheduler_job" "microbatch" {
     }
   }
   depends_on = [google_cloud_run_v2_job_iam_member.scheduler_invoker]
+}
+
+resource "google_storage_bucket_iam_member" "worker_archive_reader" {
+  bucket = google_storage_bucket.archive.name
+  role   = "roles/storage.objectViewer"
+  member = "serviceAccount:${google_service_account.worker.email}"
+}
+
+resource "google_pubsub_subscription" "dead_letter" {
+  name                       = "alpine-v1-dead-letter-review"
+  topic                      = google_pubsub_topic.dead_letter.id
+  message_retention_duration = "604800s"
+
+  expiration_policy {
+    ttl = ""
+  }
 }
