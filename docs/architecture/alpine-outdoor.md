@@ -11,23 +11,28 @@
 
 ```mermaid
 flowchart TD
-    A["Ocean Carrier Shipment Updates"] --> B["Cloud Storage - Raw Data (LIVE)"]
-    B --> C["Cloud Run - Scheduled Ingestion (LIVE)"]
-    C --> D["BigQuery - Shipment Tables (LIVE)"]
-    D --> E["Delay Monitoring and Alerts (LIVE)"]
-    D --> F["BigQuery - Historical Analysis (BATCH)"]
-    F --> G["Reliability Reports (BATCH)"]
-    E --> H["Operations Dashboard (LIVE)"]
+    A["Alpine Outdoor Ocean Events"] --> B["Pub/Sub Topic"]
+    B --> C["Pub/Sub Pull Subscription"]
+    S["Cloud Scheduler - Every 5 Minutes - Paused"] --> D["Cloud Run Job"]
+    C --> D
+    C -. Failed Delivery .-> L["Dead Letter Topic"]
+    D --> E["GCS Raw Archive - 30 Days"]
+    D --> F["GCS Staging - 2 Days"]
+    F --> G["BigQuery Ocean Events"]
+    G --> H["Deduplicated View"]
+    H --> I["Shipment Status and Freshness SQL"]
+    J["Historical Bookings and Schedules"] --> K["Carrier Reliability Analysis"]
+    D --> M["Cloud Logging"]
 ```
 
 ## LIVE Components
 
-- Carrier updates: Receive shipment status information.
-- Cloud Storage: Store incoming shipment files.
+- Carrier updates: Publish ocean shipment events to Pub/Sub.
+- Cloud Storage: Archive raw events and normalized staging files.
 - Cloud Run: Process new updates within 15 minutes.
 - BigQuery: Make recent shipment information available.
-- Delay monitoring: Identify late shipments.
-- Operations dashboard: Display current shipment status.
+- Delay monitoring: SQL analysis; automated Alpine freshness alerts remain pending.
+- Operations dashboard: Proposed reporting interface; not deployed.
 
 ## BATCH Components
 
@@ -49,4 +54,26 @@ flowchart TD
 
 ## Design Notes
 
-This is a proposed architecture, not a deployed system. The LIVE components must collectively meet the 15-minute freshness target. Cloud Run jobs can be scheduled frequently for ingestion, while historical reporting can run less often. Actual cloud costs and freshness performance must be validated.
+This architecture was deployed and manually tested on 14 December 2026. The LIVE components must collectively meet the 15-minute freshness target. Cloud Run jobs can be scheduled frequently for ingestion, while historical reporting can run less often. Actual cloud costs and freshness performance must be validated.
+
+
+## Verified V1 deployment status - 14 December 2026
+
+- Terraform: 27 managed resources deployed.
+- Python unit tests: 6/6 passed.
+- Cloud Run execution: alpine-v1-microbatch-nztfp.
+- Four customer trade lanes successfully tested.
+- Average observed freshness: 27.5 seconds.
+- Maximum observed freshness: 29 seconds.
+- Raw and staging archives verified in Cloud Storage.
+- GitHub CI #78 passed in 26 seconds.
+- Monthly customer budget: USD 40.
+- Estimated monthly cost: USD 24.
+- Estimated budget headroom: USD 16.
+- Historical reliability: 58.33% overall; 2/4 lanes meet 55%.
+- Cloud Scheduler remains paused to control costs.
+
+The freshness results are from a manual synthetic test.
+Sustained freshness, actual monthly cost, throughput,
+duplicate handling and dead-letter behavior require validation.
+V2 remains a proposed architecture, not a deployed system.

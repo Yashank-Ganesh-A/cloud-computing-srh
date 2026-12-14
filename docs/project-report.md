@@ -132,3 +132,24 @@ The professor's 11 December 2026 update distinguishes two budgets:
 
 The proposed multi-tenant V2 architecture is documented in [architecture/v2.md](architecture/v2.md), [redesign/impact.md](redesign/impact.md), and [redesign/migration-plan.md](redesign/migration-plan.md). The preliminary V2 cost envelope is USD 275/month (USD 11 per shipper, USD 100 planned headroom). These values are allocations, not a measured cost estimate. V2 has not been deployed or validated.
 
+
+## Verified V1 deployment status - 14 December 2026
+
+- Terraform: 27 managed resources deployed.
+- Python unit tests: 6/6 passed.
+- Cloud Run execution: alpine-v1-microbatch-nztfp.
+- Four customer trade lanes successfully tested.
+- Average observed freshness: 27.5 seconds.
+- Maximum observed freshness: 29 seconds.
+- Raw and staging archives verified in Cloud Storage.
+- GitHub CI #78 passed in 26 seconds.
+- Monthly customer budget: USD 40.
+- Estimated monthly cost: USD 24.
+- Estimated budget headroom: USD 16.
+- Historical reliability: 58.33% overall; 2/4 lanes meet 55%.
+- Cloud Scheduler remains paused to control costs.
+
+The freshness results are from a manual synthetic test.
+Sustained freshness, actual monthly cost, throughput,
+duplicate handling and dead-letter behavior require validation.
+V2 remains a proposed architecture, not a deployed system.

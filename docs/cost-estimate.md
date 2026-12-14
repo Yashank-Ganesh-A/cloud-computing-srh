@@ -149,4 +149,26 @@ https://cloud.google.com/products/calculator
 
 **Note:** The original USD 16.30 allocation understated Cloud Run's minimum billable runtime. Use the corrected USD 24.00 scenario and [detailed assumptions](../alpine-v1/cost-model.md).
 
-A separate five-minute Pub/Sub / Cloud Run Job / Cloud Storage / BigQuery design is prepared in [alpine-v1/README.md](../alpine-v1/README.md) with its [planning cost model](../alpine-v1/cost-model.md). Updated **USD 24.00** is a **planning cost allocation, not measured spending or proof of compliance**. It accounts for Cloud Run Jobs' one-minute minimum billing per execution, including a USD 11.00 Cloud Run allocation. Against the revised USD 40 V1 cap, this yields USD 16.00 of *provisional* headroom. It is not demonstrated cost compliance. This does not replace the 25-shipper V2 USD 375 estimate above. Deployment, 15-minute freshness tests and billing validation are outstanding.
+A separate five-minute Pub/Sub / Cloud Run Job / Cloud Storage / BigQuery design is prepared in [alpine-v1/README.md](../alpine-v1/README.md) with its [planning cost model](../alpine-v1/cost-model.md). Updated **USD 24.00** is a **planning cost allocation, not measured spending or proof of compliance**. It accounts for Cloud Run Jobs' one-minute minimum billing per execution, including a USD 11.00 Cloud Run allocation. Against the revised USD 40 V1 cap, this yields USD 16.00 of *provisional* headroom. It is not demonstrated cost compliance. This does not replace the 25-shipper V2 USD 375 estimate above. Deployment and the four-lane manual freshness test passed on 14 December 2026. Sustained freshness and billing validation remain outstanding.
+
+
+## Verified V1 deployment status - 14 December 2026
+
+- Terraform: 27 managed resources deployed.
+- Python unit tests: 6/6 passed.
+- Cloud Run execution: alpine-v1-microbatch-nztfp.
+- Four customer trade lanes successfully tested.
+- Average observed freshness: 27.5 seconds.
+- Maximum observed freshness: 29 seconds.
+- Raw and staging archives verified in Cloud Storage.
+- GitHub CI #78 passed in 26 seconds.
+- Monthly customer budget: USD 40.
+- Estimated monthly cost: USD 24.
+- Estimated budget headroom: USD 16.
+- Historical reliability: 58.33% overall; 2/4 lanes meet 55%.
+- Cloud Scheduler remains paused to control costs.
+
+The freshness results are from a manual synthetic test.
+Sustained freshness, actual monthly cost, throughput,
+duplicate handling and dead-letter behavior require validation.
+V2 remains a proposed architecture, not a deployed system.

@@ -161,3 +161,25 @@ Do not delete project data required for assessment.
 - [Alpine V1 event processing and tests](alpine-v1/worker/)
 
 This is a **proposed and unvalidated** serverless implementation on a merged implementation, not an already deployed replacement. The 15-minute freshness and revised USD 40 monthly budget still require measurement. Keep the 25-shipper V2 redesign separate.
+
+
+## Verified V1 deployment status - 14 December 2026
+
+- Terraform: 27 managed resources deployed.
+- Python unit tests: 6/6 passed.
+- Cloud Run execution: alpine-v1-microbatch-nztfp.
+- Four customer trade lanes successfully tested.
+- Average observed freshness: 27.5 seconds.
+- Maximum observed freshness: 29 seconds.
+- Raw and staging archives verified in Cloud Storage.
+- GitHub CI #78 passed in 26 seconds.
+- Monthly customer budget: USD 40.
+- Estimated monthly cost: USD 24.
+- Estimated budget headroom: USD 16.
+- Historical reliability: 58.33% overall; 2/4 lanes meet 55%.
+- Cloud Scheduler remains paused to control costs.
+
+The freshness results are from a manual synthetic test.
+Sustained freshness, actual monthly cost, throughput,
+duplicate handling and dead-letter behavior require validation.
+V2 remains a proposed architecture, not a deployed system.

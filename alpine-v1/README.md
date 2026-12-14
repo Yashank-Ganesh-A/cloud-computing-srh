@@ -1,6 +1,6 @@
 # Alpine Outdoor (SHP01) — low-cost production candidate
 
-This is a **separate, not-yet-deployed** customer-specific implementation. Workshop deployments in `sessions/` and the multi-shipper V2 redesign in `docs/architecture/v2.md` are unchanged.
+This is a **separate, deployed and manually tested** customer-specific implementation. Workshop deployments in `sessions/` and the multi-shipper V2 redesign in `docs/architecture/v2.md` are unchanged.
 
 ## Budget update (11 December 2026)
 
@@ -30,9 +30,9 @@ flowchart TD
     T --> Q["BigQuery load job · append"]
     Q --> D["BigQuery deduplicated view\nevent_id"]
     D --> V["Freshness and shipment status SQL"]
-    D --> W["Historical lane reliability\nbookings + schedules"]
+    X["Existing bookings and schedules"] --> W["Historical lane reliability\nbookings + schedules"]
     J --> M["Cloud Logging · failure monitoring"]
-    B --> L["Pub/Sub dead-letter topic"]
+    C -. Failed delivery .-> L["Pub/Sub dead-letter topic"]
 ```
 
 This design avoids dedicated GKE nodes, Kafka brokers, Dataproc clusters, Databricks workloads and an always-on Dataflow job. Those remain as educational workshop examples. Pub/Sub is managed but **is not a webhook endpoint**; publish with the existing generator's `--sink pubsub` or a separately authenticated carrier integration.
@@ -46,7 +46,7 @@ This design avoids dedicated GKE nodes, Kafka brokers, Dataproc clusters, Databr
 - Historical on-time KPIs require the **existing bookings and schedules** tables. A 'DELAYED' event is *not* equivalent to arriving over 24 hours after planned arrival.
 - The scheduler starts **paused**, so applying Terraform alone doesn't start recurring jobs. Cloud resources such as GCS and Pub/Sub storage may nevertheless incur charges.
 
-## Deployment checklist (not yet executed)
+## Deployment and remaining production acceptance checklist
 
 1. Select the billable project, inspect existing resources/budget, ensure Cloud Billing access, and run tests: `python -m unittest discover -s alpine-v1/tests -v`.
 2. From `alpine-v1/worker`, build and push a container to a **new** Artifact Registry repository. Use a digest-pinned image (`...@sha256:...`), not a mutable `:latest` tag.
@@ -73,3 +73,25 @@ Five-minute scheduling **does not guarantee** a sub-15-minute SLA. Cold starts, 
 BigQuery load jobs and raw GCS staging incur retention and API overhead. Cloud Scheduler's and Cloud Run's regional availability must be checked. The design has no guaranteed 99.5% service SLA and no implemented cross-region disaster recovery; those belong to the separate V2 requirements.
 
 See [cost worksheet](cost-model.md), [SQL checks](queries.sql), and [decision record](../docs/adr/005-alpine-v1-budget-redesign.md).
+
+
+## Verified V1 deployment status - 14 December 2026
+
+- Terraform: 27 managed resources deployed.
+- Python unit tests: 6/6 passed.
+- Cloud Run execution: alpine-v1-microbatch-nztfp.
+- Four customer trade lanes successfully tested.
+- Average observed freshness: 27.5 seconds.
+- Maximum observed freshness: 29 seconds.
+- Raw and staging archives verified in Cloud Storage.
+- GitHub CI #78 passed in 26 seconds.
+- Monthly customer budget: USD 40.
+- Estimated monthly cost: USD 24.
+- Estimated budget headroom: USD 16.
+- Historical reliability: 58.33% overall; 2/4 lanes meet 55%.
+- Cloud Scheduler remains paused to control costs.
+
+The freshness results are from a manual synthetic test.
+Sustained freshness, actual monthly cost, throughput,
+duplicate handling and dead-letter behavior require validation.
+V2 remains a proposed architecture, not a deployed system.
