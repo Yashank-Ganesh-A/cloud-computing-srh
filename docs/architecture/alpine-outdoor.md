@@ -25,11 +25,11 @@ flowchart TD
     D --> M["Cloud Logging"]
 ```
 
-## LIVE Components
+## V1 deployed ingestion components
 
 - Carrier updates: Publish ocean shipment events to Pub/Sub.
 - Cloud Storage: Archive raw events and normalized staging files.
-- Cloud Run: Process new updates within 15 minutes.
+- Cloud Run: Manually verified ingestion; a five-minute schedule targets 15-minute freshness but is paused and sustained performance is not yet demonstrated.
 - BigQuery: Make recent shipment information available.
 - Delay monitoring: SQL analysis; automated Alpine freshness alerts remain pending.
 - Operations dashboard: Proposed reporting interface; not deployed.
@@ -37,7 +37,7 @@ flowchart TD
 ## BATCH Components
 
 - Historical BigQuery analysis: Calculate average delays and on-time percentages.
-- Reliability reports: Generate scheduled performance reports.
+- Reliability reports: Calculate performance from existing bookings and schedules; recurring reports are proposed.
 
 ## Customer-Specific Design
 

@@ -1,6 +1,6 @@
 # ADR 005: Alpine Outdoor V1 budget-constrained production candidate
 
-**Status:** Proposed / unvalidated. **Date:** 2026-12-11. **Scope:** SHP01 ocean-only original requirements.
+**Status:** Deployed and manually tested; production acceptance pending (updated 18 December 2026). **Date:** 2026-12-11. **Scope:** SHP01 ocean-only original requirements.
 
 ## Context
 
@@ -25,4 +25,4 @@ Continue Kafka/Dataflow (too expensive for the budget); continuously running Clo
 
 ## Acceptance
 
-Successful automated tests, Terraform validation/plan, dry-run deployment, p95 and worst-case freshness checks, DLQ/replay recovery, four-lane reporting, 30-day spend with credits excluded and removal of unused legacy cloud resources. Not yet completed.
+Successful automated tests, Terraform validation/plan, dry-run deployment, p95 and worst-case freshness checks, DLQ/replay recovery, four-lane reporting, 30-day spend with credits excluded and removal of unused legacy cloud resources. Deployment, six unit tests and the four-lane manual freshness check passed on 14 December. Sustained and peak-load freshness, DLQ/replay recovery, cost validation and decommissioning still require verification. See [test results](../../alpine-v1/test-results.md).

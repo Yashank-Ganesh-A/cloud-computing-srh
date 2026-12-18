@@ -24,10 +24,12 @@ Sessions run 16:30–19:00 in seminar room 1.4.
 | 09 | 2026-12-04 | [Databricks](sessions/09-databricks) |
 | 10 | 2026-12-09 | [Production readiness and project lab](sessions/10-production-readiness-and-project-lab) |
 | 11 | 2026-12-10 | [Evolution brief](sessions/11-evolution-brief) |
-| 12 | 2026-12-11 | [Evolution brief](sessions/12-evolution-brief) |
-| 13 | 2026-12-14 | [Redesign lab](sessions/13-redesign-lab) |
-| 14 | 2026-12-16 | [Architecture board: shippers 1-4](sessions/14-architecture-board-shippers-1-4) |
-| 15 | 2026-12-18 | [Architecture board: shippers 5-7](sessions/15-architecture-board-shippers-5-7) |
+| 12 | 2026-12-11 | [Redesign lab](https://github.com/sham100768/cloud-computing-srh/tree/main/sessions/12-redesign-lab) |
+| 13 | 2026-12-14 | [AI foundations and project lab](https://github.com/sham100768/cloud-computing-srh/tree/main/sessions/13-ai-foundations-and-project-lab) |
+| 14 | 2026-12-16 | [Architecture board: shippers 1-3](https://github.com/sham100768/cloud-computing-srh/tree/main/sessions/14-architecture-board-shippers-1-3) |
+| 15 | 2026-12-18 | [Architecture board: shippers 4-7](https://github.com/sham100768/cloud-computing-srh/tree/main/sessions/15-architecture-board-shippers-4-7) |
+
+Sessions 12–15 link to the lecturer's updated course materials; the fork preserves the earlier session folders for historical reference.
 
 ## Repo layout
 - `setup/` — account setup guides
@@ -74,7 +76,7 @@ flowchart TD
 ```
 
 This diagram represents the workshop architecture,
-not the proposed low-cost production redesign.
+not the separate, deployed and manually tested low-cost V1 implementation.
 
 ## Deployment order
 
@@ -105,7 +107,7 @@ Do not start compute resources unless required.
 - Pull request failure, correction and merge tested successfully.
 
 Budget alerts are notifications, not automatic spending limits.
-Ocean-event freshness has not yet been verified.
+This is the workshop AIR monitoring dashboard, not a customer-facing Alpine dashboard. The four-lane Alpine V1 manual freshness test is documented below.
 
 ## Customer performance
 
@@ -119,17 +121,24 @@ Ocean-event freshness has not yet been verified.
 - Revised current-platform monthly budget: USD 40 (previously USD 20).
 - Estimated budget excess against revised current-platform limit: USD 308.75 (subtotal excludes other charges).
 
-## Proposed customer architecture
+## Current Alpine V1 and proposed V2
 
-Use Kappa-style processing with managed Pub/Sub,
-Cloud Storage, scheduled serverless processing
-and BigQuery to reduce infrastructure costs.
+The lower-cost SHP01-only serverless implementation was deployed and manually tested on 14 December 2026. Pub/Sub, Cloud Run Jobs, GCS and BigQuery handle ocean events. The five-minute scheduler is paused. The four synthetic messages were query-visible in 26–29 seconds; sustained freshness and actual cost remain unverified. V2 is a separate proposal for 25 shippers, not a deployed system.
 
-The proposed architecture requires further testing.
-The 15-minute freshness target and revised USD 40 budget
-have not yet been demonstrated.
+- [V1 architecture](docs/architecture/alpine-outdoor.md)
+- [V2 architecture](docs/architecture/v2.md)
+- [V1 test results](alpine-v1/test-results.md)
+- [V2 migration plan](docs/redesign/migration-plan.md)
 
 ## Project documentation
+
+Final report due **20 December 2026** according to the lecturer's [current report template](https://github.com/sham100768/cloud-computing-srh/blob/main/project/report-template.md). The board took place on 16 December (student confirmed no changes requested).
+
+- [Final project report](docs/project-report.md)
+- [Architecture Board presentation](docs/presentation/Alpine_Outdoor_Unique_Architectures.pptx) (16 December 2026; student confirmed presentation completed)
+- [AI prompt and verification log](prompts/README.md)
+- [Evolution impact and priorities](docs/redesign/impact.md)
+- [V2 architecture decisions](docs/adr/)
 
 - [Reliability metrics](docs/metrics.md)
 - [Cost estimate](docs/cost-estimate.md)
@@ -160,7 +169,7 @@ Do not delete project data required for assessment.
 - [Alpine V1 planning cost model and assumptions](alpine-v1/cost-model.md)
 - [Alpine V1 event processing and tests](alpine-v1/worker/)
 
-This is a **proposed and unvalidated** serverless implementation on a merged implementation, not an already deployed replacement. The 15-minute freshness and revised USD 40 monthly budget still require measurement. Keep the 25-shipper V2 redesign separate.
+This implementation was deployed and manually tested on 14 December. The 15-minute target passed for four synthetic events; sustained freshness and actual monthly spend still require measurement. Keep the 25-shipper V2 proposal separate.
 
 
 ## Verified V1 deployment status - 14 December 2026

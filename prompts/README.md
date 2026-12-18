@@ -1,0 +1,14 @@
+# AI assistance — selected prompt and verification log
+
+The following are real short excerpts from my project conversation, organized by task. These are selected examples, not a complete transcript. Observed outcomes are linked to repository evidence; unverified claims remain qualified.
+
+| Prompt I used (verbatim excerpts) | How AI helped | What I checked or changed |
+|---|---|---|
+| "are you remembering my buget" / "what is my curren monthly buget" | Distinguished the professor's USD 40 V1 cap, EUR billing alert, and USD 375 V2 cap. | Updated the Terraform budget value and README; kept cloud billing currency separate. [Cost estimate](../docs/cost-estimate.md). |
+| "the above shared is my goal for my project so does it match all this requirements" / "let do it now in step by step step" | Helped plan and verify the cost-constrained serverless SHP01 implementation. | Ran six normalization tests, Terraform validate/apply, corrected the worker timestamp failure and manually tested all four lanes. [Test results](../alpine-v1/test-results.md). |
+| "did you check my architectures are correct after updating the bugets" / "can you correct them" | Helped review diagrams, budgets and V1 versus V2 claims. | Synced the documentation and committed the deployed V1 test result; explicitly retained V2 as a proposed design. [V1 diagram](../docs/architecture/alpine-outdoor.md), [V2 diagram](../docs/architecture/v2.md). |
+| "can you change my both architecture to different one because it looked like same whatever my classmate did" | Helped redesign the presentation diagrams using my project measurements and decisions. | Used shared compute and separate tenant data as the V2 design distinction; did not change the actual cloud deployment. [Presentation](../docs/presentation/Alpine_Outdoor_Unique_Architectures.pptx). |
+| "can you prepare the script for 12 min" | Helped explain the diagrams, cost trade-offs and limitations in simple English. | Prepared the presentation material; I confirmed the board presentation took place on 16 December and no changes were requested. The proposed V2 and estimated costs are still not measured production claims. |
+| "is everything is updated to the git hub right" / "can we do it now" | Helped audit the final hand-in and reconcile inconsistent documentation. | Added the missing prompts folder, corrected the schedule and report, aligned migration estimates with the slides, and documented actual verification limits. |
+
+I remain responsible for explaining the design and checking the output. AI suggestions are not evidence of deployment, tested availability or actual billing. The lecturer's [marking criteria](https://github.com/sham100768/cloud-computing-srh/blob/main/project/marking.md) require understanding the submitted choices. No credentials or private keys are included here.
